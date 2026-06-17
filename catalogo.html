@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<title>Catálogo</title><link rel="stylesheet" href="styles.css"></head><body>
+<h1 style="text-align:center">Biblioteca Virtual UBI</h1>
+<div class="controls">
+<input id="buscar" placeholder="Buscar libro...">
+</div>
+<div id="libros" class="grid"></div>
+<script>
+fetch('libros.json').then(r=>r.json()).then(data=>{
+window.libros=data;
+mostrar(data);
+document.getElementById('buscar').addEventListener('input',e=>{
+const t=e.target.value.toLowerCase();
+mostrar(data.filter(x=>JSON.stringify(x).toLowerCase().includes(t)));
+});
+});
+function mostrar(arr){
+const c=document.getElementById('libros');
+c.innerHTML=arr.map(l=>`
+<div class="card">
+<h3>${l["Título"]||""}</h3>
+<p><b>Autor:</b> ${l["Autores"]||""}</p>
+<p><b>Tema:</b> ${l["Tema"]||""}</p>
+<p><b>Año:</b> ${l["Año"]||""}</p>
+<p>${l["Referencia"]||""}</p>
+${l["Enlace Online"]?`<a class='btn' target='_blank' href='${l["Enlace Online"]}'>Ver/Descargar</a>`:""}
+</div>`).join('');
+}
+</script></body></html>
